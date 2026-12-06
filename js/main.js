@@ -17,7 +17,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const themeToggle = document.getElementById('theme-toggle');
   const christmasToggle = document.getElementById('christmas-toggle');
   const snowfall = document.getElementById('snowfall');
-  const profileImages = document.querySelectorAll('.nav-avatar img, .portrait-img');
+  const profileImages = document.querySelectorAll('.nav-avatar img, .portrait-still');
+  const christmasProfileVideos = document.querySelectorAll('.portrait-video, .nav-avatar-video');
   const profileImageSwitchTokens = new WeakMap();
   const savedTheme = localStorage.getItem('seth-portfolio-theme') || 'dark';
   let baseTheme = localStorage.getItem('seth-portfolio-base-theme');
@@ -26,9 +27,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   let christmasEnabled = localStorage.getItem('seth-portfolio-christmas') === 'true' || savedTheme === 'christmas';
 
-  function switchProfileImage(image, useChristmasPhoto, animate) {
-    const source = useChristmasPhoto ? image.dataset.christmasSrc : image.dataset.defaultSrc;
-    const alt = useChristmasPhoto ? image.dataset.christmasAlt : image.dataset.defaultAlt;
+  function switchProfileImage(image, animate) {
+    const source = image.dataset.defaultSrc;
+    const alt = image.dataset.defaultAlt;
     const token = (profileImageSwitchTokens.get(image) || 0) + 1;
     profileImageSwitchTokens.set(image, token);
     image.classList.remove('profile-image-fading');
@@ -69,10 +70,42 @@ document.addEventListener('DOMContentLoaded', () => {
     localStorage.setItem('seth-portfolio-base-theme', baseTheme);
     localStorage.setItem('seth-portfolio-christmas', String(christmasEnabled));
     christmasToggle?.setAttribute('aria-pressed', String(christmasEnabled));
-    profileImages.forEach((image) => {
-      switchProfileImage(image, christmasEnabled, animateProfileImages);
+    if (!christmasEnabled) {
+      profileImages.forEach((image) => {
+        switchProfileImage(image, animateProfileImages);
+      });
+    }
+    christmasProfileVideos.forEach((video) => {
+      if (christmasEnabled) {
+        const source = video.dataset.christmasSrc;
+        if (source && video.getAttribute('src') !== source) {
+          video.setAttribute('src', source);
+        }
+        video.play().catch((error) => {
+          console.error('Unable to play Christmas profile video.', error);
+        });
+      } else {
+        video.pause();
+        video.classList.remove('is-ready');
+        if (video.readyState > 0) {
+          video.currentTime = 0;
+        }
+        video.removeAttribute('src');
+        video.load();
+      }
     });
   }
+
+  christmasProfileVideos.forEach((video) => {
+    video.addEventListener('loadeddata', () => {
+      if (htmlEl.dataset.theme === 'christmas' && video.hasAttribute('src')) {
+        video.classList.add('is-ready');
+      }
+    });
+    video.addEventListener('ended', () => {
+      video.pause();
+    });
+  });
 
   if (snowfall) {
     for (let i = 0; i < 36; i += 1) {
@@ -235,20 +268,20 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       ]
     },
-    snef: {
-      title: 'SNEF Library Management System',
+    florascan: {
+      title: 'FloraScan AI',
       slides: [
         {
-          src: 'assets/images/snef-1.jpg',
-          caption: 'Admin and Student Dashboard'
+          src: 'assets/images/florascan-dashboard.png',
+          caption: 'Dashboard — AI-powered botanical specimen identification'
         },
         {
-          src: 'assets/images/snef-2.jpg',
-          caption: 'Digital Library Card'
+          src: 'assets/images/florascan-scanner.png',
+          caption: 'Plant Scanner — Upload a photo or capture one with the device camera'
         },
         {
-          src: 'assets/images/snef-3.jpg',
-          caption: 'AI Chatbot, Book Management, and Book Borrowing and Returning'
+          src: 'assets/images/florascan-results.png',
+          caption: 'Identification Results — Botanical description, taxonomy, ecology, and references'
         }
       ]
     },

@@ -57,6 +57,11 @@
       <span class="tree-gift tree-gift-red"></span>
       <span class="tree-gift tree-gift-gold"></span>
     </div>
+    <div class="christmas-gifts">
+      <span class="christmas-gift gift-red"></span>
+      <span class="christmas-gift gift-gold"></span>
+      <span class="christmas-gift gift-green"></span>
+    </div>
   </div>
 
   <!-- Fixed Navigation Bar -->
@@ -92,12 +97,18 @@
           <img
             src="assets/images/profile.png"
             data-default-src="assets/images/profile.png"
-            data-christmas-src="assets/images/christmas_profile.jpg"
             data-default-alt="Seth Mugar profile thumbnail"
-            data-christmas-alt="Seth Mugar wearing a Santa costume"
             alt="Seth Mugar profile thumbnail"
             onerror="this.src='https://placehold.co/80x80/1E1B2E/F5C75B?text=SM'"
           />
+          <video
+            class="nav-avatar-video"
+            data-christmas-src="assets/videos/christmas-profile.mp4"
+            muted
+            playsinline
+            preload="none"
+            aria-label="Christmas profile video of Seth Mugar"
+          ></video>
         </a>
 
         <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open Navigation Menu" aria-expanded="false">
@@ -156,13 +167,19 @@
             <img 
               src="assets/images/profile.png" 
               data-default-src="assets/images/profile.png"
-              data-christmas-src="assets/images/christmas_profile.jpg"
               data-default-alt="Portrait of Seth Mugar"
-              data-christmas-alt="Seth Mugar wearing a Santa costume"
               alt="Portrait of Seth Mugar" 
-              class="portrait-img"
+              class="portrait-img portrait-still"
               onerror="this.src='https://placehold.co/500x600/1E1B2E/F5C75B?text=Upload+profile.jpg'"
             />
+            <video
+              class="portrait-img portrait-video"
+              data-christmas-src="assets/videos/christmas-profile.mp4"
+              muted
+              playsinline
+              preload="none"
+              aria-label="Christmas profile video of Seth Mugar"
+            ></video>
           </div>
         </div>
       </div>
@@ -316,34 +333,35 @@
           </article>
 
           <!-- Project 2 -->
-          <article class="project-card glass-card reveal" data-project-id="snef">
+          <article class="project-card glass-card reveal" data-project-id="florascan">
             <div class="project-image-wrap">
               <img 
-                src="assets/images/snef-1.jpg" 
-                alt="SNEF Library Management System mobile and admin preview" 
+                src="assets/images/florascan-dashboard.png"
+                alt="FloraScan AI dashboard for botanical specimen identification"
                 class="project-image"
-                onerror="this.src='https://placehold.co/600x360/1E1B2E/F5C75B?text=SNEF+Library+Management+System'"
+                onerror="this.src='https://placehold.co/600x360/1E1B2E/F5C75B?text=FloraScan+AI'"
               />
               <span class="photo-count-badge">
                 <i data-lucide="images"></i> 3 Photos
               </span>
             </div>
             <div class="project-body">
-              <h3 class="project-title">SNEF Library Management System</h3>
+              <h3 class="project-title">FloraScan AI</h3>
               <p class="project-desc">
-                A cross-platform library management system built using Flutter and Firebase with dedicated interfaces for both admins and members.
+                A botanical research scanner that identifies plant specimens from photos using AI and enriches results with verified taxonomy and biodiversity records.
               </p>
               <ul class="project-features">
-                <li>Book &amp; Member Management</li>
-                <li>Borrowing, Returning &amp; Notifications</li>
-                <li>Digital Library Card &amp; Dual Interfaces</li>
+                <li>Upload or capture plant photos for identification</li>
+                <li>Plant taxonomy, descriptions &amp; habitat information</li>
+                <li>Scan history stored locally in the browser</li>
               </ul>
               <div class="project-tags">
-                <span class="tech-tag">Flutter</span>
-                <span class="tech-tag">Firebase</span>
+                <span class="tech-tag">PL@ntNet AI</span>
+                <span class="tech-tag">GBIF Taxonomy</span>
+                <span class="tech-tag">Computer Vision</span>
               </div>
               <div class="project-actions single-action">
-                <button type="button" class="btn btn-primary btn-sm btn-full open-gallery-btn" data-project-id="snef">
+                <button type="button" class="btn btn-primary btn-sm btn-full open-gallery-btn" data-project-id="florascan">
                   <i data-lucide="images"></i>
                   <span>View Project Screenshots</span>
                 </button>
